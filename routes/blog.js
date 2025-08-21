@@ -1,0 +1,61 @@
+const { name } = require("ejs");
+const{Router}=require("express")
+const router=Router()
+const multer= require("multer");
+const Blog = require("../models/blog");
+const Comment=require("../models/comment")
+
+
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, './public/uploads');
+  },
+  filename: (req, file, cb) => {
+    const filename = `${Date.now()}-${file.originalname}`;
+    cb(null,filename)
+   
+  },
+});
+const upload = multer({ storage: storage });
+
+
+
+router.get("/addnew",(req,res)=>{
+    return res.render("addblog",{
+        user:req.user
+    })
+})
+router.post("/",upload.single('coverImage'),async(req,res)=>{
+    console.log(req.body)
+    console.log(req.file)
+    const{title,body}=req.body
+    const blog = await Blog.create({
+        body,
+        title,
+        createdby: req.user._id,
+        coverImageURL: `/uploads/${req.file.filename}`
+    });
+    return res.redirect("/")
+})
+router.get("/:id",async(req,res)=>{
+  const blog=await Blog.findById(req.params.id).populate("createdby");
+  const comments=await Comment.find({blogid:req.params.id}).populate("createdby")
+  console.log("blog",blog)
+  console.log("comments",comments)
+  return res.render("blog",{
+    user:req.user,
+    blog,
+    comments
+  })
+})
+router.post("/comment/:blogid",async(req,res)=>{
+  const comment=await Comment.create({
+    content:req.body.content,
+    blogid:req.params.blogid,
+    createdby:req.user._id
+  })
+  return res.redirect(`/blog/${req.params.blogid}`)
+})
+
+module.exports=router;
