@@ -1,0 +1,200 @@
+# 📝 Blogging Application
+
+A full-stack blogging platform built with **Node.js, Express.js, MongoDB, and EJS** that allows users to create, publish, and manage blogs with authentication and comments.
+
+---
+
+## 📌 Features
+
+- 🔐 User Registration & Login
+- 🍪 JWT Authentication using Cookies
+- ✍️ Create New Blog Posts
+- 📝 Edit and Delete Blogs
+- 💬 Add Comments on Blogs
+- 🏠 Home Page displaying all blogs
+- 📂 Image Upload Support using Multer
+- 👤 User-specific Blog Management
+- 📱 Responsive and clean UI using EJS Templates
+
+---
+
+## 🛠 Tech Stack
+
+### Backend
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+
+### Frontend
+- EJS
+- HTML
+- CSS
+- JavaScript
+
+### Authentication
+- JSON Web Token (JWT)
+- Cookie Parser
+
+### File Upload
+- Multer
+
+---
+
+## 📂 Project Structure
+
+```
+Blogging-Application/
+│
+├── middleware/
+│   └── authentication.js
+│
+├── models/
+│   ├── user.js
+│   ├── blog.js
+│   └── comment.js
+│
+├── routes/
+│   ├── user.js
+│   └── blog.js
+│
+├── views/
+│
+├── public/
+│
+├── uploads/
+│
+├── index.js
+├── package.json
+└── README.md
+```
+
+---
+
+## ⚙️ Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/mrG283/Blogging-Application.git
+```
+
+### 2. Navigate into the project
+
+```bash
+cd Blogging-Application
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start MongoDB
+
+Ensure MongoDB is running locally.
+
+Default connection:
+
+```
+mongodb://127.0.0.1:27017/blogify
+```
+
+### 5. Run the application
+
+Development Mode
+
+```bash
+npm run dev
+```
+
+Production Mode
+
+```bash
+npm start
+```
+
+The application will start on
+
+```
+http://localhost:8000
+```
+
+---
+
+## 📖 Usage
+
+- Register a new account.
+- Login using your credentials.
+- Create new blog posts.
+- Upload images (if enabled).
+- Read blogs created by other users.
+- Comment on blog posts.
+- Manage your own blogs.
+
+---
+
+## 📦 Dependencies
+
+- Express.js
+- Mongoose
+- EJS
+- Cookie Parser
+- JSON Web Token
+- Multer
+- Nodemon
+
+---
+
+## 📸 Screenshots
+
+Add screenshots here.
+
+Example:
+
+```
+screenshots/
+├── home.png
+├── login.png
+├── signup.png
+├── blog.png
+```
+
+---
+
+## 🔒 Authentication
+
+This project uses:
+
+- JWT Authentication
+- HTTP Cookies
+- Middleware-based Route Protection
+
+---
+
+## 🚀 Future Improvements
+
+- Rich Text Editor
+- Like and Bookmark Blogs
+- User Profile Page
+- Search Blogs
+- Categories & Tags
+- Pagination
+- Dark Mode
+- Email Verification
+- Password Reset
+- REST API Version
+- Admin Dashboard
+
+---
+
+## 👨‍💻 Author
+
+**Gagan Yadav**
+
+GitHub: https://github.com/mrG283
+
+LinkedIn: https://www.linkedin.com/in/gagan-yadav-8379472a9
+
+
