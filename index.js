@@ -1,3 +1,4 @@
+require("dotenv").config();
 const path= require("path")
 const express= require("express")
 const userrouter=require("./routes/user")
@@ -9,7 +10,7 @@ const blogroute=require("./routes/blog")
 const blog=require("./models/blog")
 
 const app=express();
-const PORT=8000
+const PORT = process.env.PORT || 8000;
 
 app.use(express.urlencoded({extended:false}));
 app.use(cookieparser())
@@ -18,7 +19,8 @@ app.use(express.static(path.resolve('./public')))
 
 
 
-mongoose.connect('mongodb://127.0.0.1:27017/blogify').then((e)=>console.log("MongoDB Connected"))
+// mongoose.connect('mongodb://127.0.0.1:27017/blogify').then((e)=>console.log("MongoDB Connected"))
+mongoose.connect(process.env.MONGO_URI)
 
 app.set("view engine","ejs")
 app.set("views",path.resolve("./views"));
@@ -48,4 +50,7 @@ app.get("/",async(req,res)=>{
 
 
 
-app.listen(PORT,()=>console.log(`Server started at port ${PORT}`))
+// app.listen(PORT,()=>console.log(`Server started at port ${PORT}`))
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server started at port ${PORT}`);
+});
