@@ -14,13 +14,13 @@ const blogschema=new Schema(
         },
         coverImageURL:{
             type:String,
-            require:false
+            required:false
         },
         createdby:{
             type:Schema.Types.ObjectId,
             ref:"user"
         },
-    },{timestamp:true})
+    },{timestamps:true})
 
 const blog=model('blog',blogschema)
 module.exports=blog
