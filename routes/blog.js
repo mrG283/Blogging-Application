@@ -57,6 +57,87 @@ router.get("/edit/:id", async (req, res) => {
         blog
     });
 });
+
+
+router.post("/edit/:id", upload.single("coverImage"), async (req, res) => {
+
+    const blog = await Blog.findById(req.params.id);
+
+    if (!blog) {
+        return res.status(404).send("Blog not found");
+    }
+    if (blog.createdby.toString() !== req.user._id.toString()) {
+        return res.status(403).send("You are not allowed to edit this blog");
+    }
+
+    const { title, body } = req.body;
+
+    blog.title = title;
+    blog.body = body;
+
+
+    if (req.file) {
+
+        if (blog.coverImageURL) {
+
+            const oldImagePath = path.join(
+                __dirname,
+                "..",
+                "public",
+                blog.coverImageURL
+            );
+
+            fs.unlink(oldImagePath, (err) => {
+                if (err) {
+                    console.log("Old image not found");
+                }
+            });
+        }
+
+        blog.coverImageURL = `/uploads/${req.file.filename}`;
+    }
+
+    await blog.save();
+
+    return res.redirect(`/blog/${blog._id}`);
+});
+
+
+router.post("/delete/:id", async (req, res) => {
+
+    const blog = await Blog.findById(req.params.id);
+
+    if (!blog) {
+        return res.status(404).send("Blog not found");
+    }
+
+
+    if (blog.createdby.toString() !== req.user._id.toString()) {
+        return res.status(403).send("You are not allowed to delete this blog");
+    }
+
+
+
+    if (blog.coverImageURL) {
+
+        const imagePath = path.join(
+            __dirname,
+            "..",
+            "public",
+            blog.coverImageURL
+        );
+
+        fs.unlink(imagePath, (err) => {
+            if (err) {
+                console.log("Image not found");
+            }
+        });
+    }
+
+    await Blog.findByIdAndDelete(req.params.id);
+
+    return res.redirect("/");
+});
 router.get("/:id",async(req,res)=>{
   const blog=await Blog.findById(req.params.id).populate("createdby");
   const comments=await Comment.find({blogid:req.params.id}).populate("createdby")
