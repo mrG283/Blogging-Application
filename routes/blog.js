@@ -2,6 +2,8 @@ const { name } = require("ejs");
 const{Router}=require("express")
 const router=Router()
 const multer= require("multer");
+const fs = require("fs");
+const path = require("path");
 const Blog = require("../models/blog");
 const Comment=require("../models/comment")
 
@@ -38,6 +40,23 @@ router.post("/",upload.single('coverImage'),async(req,res)=>{
     });
     return res.redirect("/")
 })
+router.get("/edit/:id", async (req, res) => {
+
+    const blog = await Blog.findById(req.params.id);
+
+    if (!blog) {
+        return res.status(404).send("Blog not found");
+    }
+
+    if (blog.createdby.toString() !== req.user._id.toString()) {
+        return res.status(403).send("You are not allowed to edit this blog");
+    }
+  
+    return res.render("editblog", {
+        user: req.user,
+        blog
+    });
+});
 router.get("/:id",async(req,res)=>{
   const blog=await Blog.findById(req.params.id).populate("createdby");
   const comments=await Comment.find({blogid:req.params.id}).populate("createdby")
@@ -49,6 +68,7 @@ router.get("/:id",async(req,res)=>{
     comments
   })
 })
+
 router.post("/comment/:blogid",async(req,res)=>{
   const comment=await Comment.create({
     content:req.body.content,
