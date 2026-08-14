@@ -20,8 +20,13 @@ app.use(express.static(path.resolve('./public')))
 
 // mongoose.connect('mongodb://127.0.0.1:27017/blogify').then((e)=>console.log("MongoDB Connected"))
 mongoose.connect(process.env.MONGO_URI)
-    .then(() => console.log("MongoDB connected"))
-    .catch((err) => console.log(err));
+    .then(() => {
+        console.log("MongoDB connected successfully");
+    })
+    .catch((err) => {
+        console.error("MongoDB connection failed:", err);
+        process.exit(1);
+    });
 
 app.set("view engine","ejs")
 app.set("views",path.resolve("./views"));
