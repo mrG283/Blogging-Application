@@ -1,0 +1,39 @@
+
+
+<form
+    action="/blog/edit/<%= blog._id %>"
+    method="post"
+    enctype="multipart/form-data"
+>
+
+    <img
+        src="<%= blog.coverImageURL %>"
+        width="300"
+    />
+
+    <input
+        type="file"
+        name="coverImage"
+    />
+
+    <input
+        type="text"
+        name="title"
+        value="<%= blog.title %>"
+        required
+    />
+
+    <textarea
+        name="body"
+        required
+    ><%= blog.body %></textarea>
+
+    <button type="submit">
+        Update Blog
+    </button>
+
+    <a href="/blog/<%= blog._id %>">
+        Cancel
+    </a>
+
+</form>
