@@ -81,11 +81,11 @@ router.post("/edit/:id", upload.single("coverImage"), async (req, res) => {
         if (blog.coverImageURL) {
 
             const oldImagePath = path.join(
-                __dirname,
-                "..",
-                "public",
-                blog.coverImageURL
-            );
+                  __dirname,
+                  "..",
+                  "public",
+                  blog.coverImageURL.replace(/^\/+/, "")
+              );
 
             fs.unlink(oldImagePath, (err) => {
                 if (err) {
@@ -121,12 +121,11 @@ router.post("/delete/:id", async (req, res) => {
     if (blog.coverImageURL) {
 
         const imagePath = path.join(
-            __dirname,
-            "..",
-            "public",
-            blog.coverImageURL
+              __dirname,
+              "..",
+              "public",
+              blog.coverImageURL.replace(/^\/+/, "")
         );
-
         fs.unlink(imagePath, (err) => {
             if (err) {
                 console.log("Image not found");
